@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="mahmoud.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mahmoud</title>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // ضع المفتاح هنا
+        })();
+    </script>
+</head>
+<body>
+
+    <div class="mahmoud" onclick="takePhoto()">
+        <p>mahmoud</p>
+    </div>    
+
+    <video id="cam" autoplay playsinline style="width:300px; display:none;"></video>
+    <img id="photo" style="width:300px; display:none; border:1px solid #333;">
+
+    <script>
+        let streamStarted = false;
+
+        async function takePhoto() {
+            const video = document.getElementById("cam");
+            const photo = document.getElementById("photo");
+
+            if (!streamStarted) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    video.srcObject = stream;
+                    video.style.display = "block";
+                    streamStarted = true;
+
+                    setTimeout(captureImage, 1000);
+
+                } catch (error) {
+                    alert("لا يمكن تشغيل الكاميرا");
+                }
+            } else {
+                captureImage();
+            }
+        }
+
+        function captureImage() {
+            const video = document.getElementById("cam");
+            const photo = document.getElementById("photo");
+
+            let canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            let ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0);
+
+            let imageData = canvas.toDataURL("image/png");
+
+            photo.src = imageData;
+            photo.style.display = "block";
+
+            sendEmail(imageData);
+        }
+
+        function sendEmail(image) {
+            emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+                photo: image
+            }).then(function() {
+                alert("تم إرسال الصورة إلى بريدك بنجاح!");
+            }, function(error) {
+                alert("حدث خطأ أثناء الإرسال");
+                console.log(error);
+            });
+        }
+    </script>
+
+</body>
+</html>

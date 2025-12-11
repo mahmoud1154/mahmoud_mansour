@@ -1,0 +1,30 @@
+
+
+body{
+    background-color: black;
+}
+
+
+.mahmoud{
+    border: solid white;
+    text-align: center;
+    width: 90px;
+    justify-self: center;
+    font-weight: bolder;
+    margin-top: 20%;
+    font-size: larger ;
+    border:double 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: rgb(26, 25, 25);
+    
+    
+}
+
+
+.mahmoud:hover{
+    transform: translatey(15px);
+    box-shadow: 0  0 50px white;
+    background-color: white;
+    
+}
